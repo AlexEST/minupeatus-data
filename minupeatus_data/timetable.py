@@ -181,10 +181,23 @@ def _coverage(trips: Sequence[Trip], route_authority: dict[str, str], live: dict
     return rows
 
 
-def build_timetable(feed: Feed, calendar_base: date) -> Timetable:
+def _live_services(feed: Feed, calendar_base: date) -> dict[str, bytes]:
     bitmaps = service_bitmaps(feed.calendar_rules, feed.calendar_exceptions, calendar_base)
-    live = {sid: days for sid, days in bitmaps.items() if any(days)}
-    trips = [t for t in feed.trips if t.service_id in live]
+    return {sid: days for sid, days in bitmaps.items() if any(days)}
+
+
+def _running(feed: Feed, live: dict[str, bytes]) -> list[Trip]:
+    return [t for t in feed.trips if t.service_id in live]
+
+
+def kept_trips(feed: Feed, calendar_base: date) -> list[Trip]:
+    """The trips that run at least once within the horizon; the others are past or too far ahead."""
+    return _running(feed, _live_services(feed, calendar_base))
+
+
+def build_timetable(feed: Feed, calendar_base: date) -> Timetable:
+    live = _live_services(feed, calendar_base)
+    trips = _running(feed, live)
     if not trips:
         raise EmptyTimetableError(f"no trip runs within the horizon from {calendar_base}")
     stop_times: dict[str, tuple[StopTime, ...]] = {t.trip_id: feed.stop_times[t.trip_id] for t in trips}
