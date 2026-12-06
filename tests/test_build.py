@@ -60,9 +60,9 @@ class BuildTest(unittest.TestCase):
         group = next(g for g in self.timetable.groups if g.id == self.group_of("S1"))
         self.assertEqual((group.name, group.area, group.lat, group.lon), ("Jõhvi bussijaam", "Jõhvi vald", 59.3571, 27.4102))
 
-    def test_same_name_groups_split_by_area_and_by_distance(self) -> None:
+    def test_same_name_groups_split_by_distance(self) -> None:
         self.assertEqual(self.group_of("S3"), self.group_of("S4"))  # 20 m apart
-        self.assertNotEqual(self.group_of("S3"), self.group_of("S6"))  # other area
+        self.assertNotEqual(self.group_of("S3"), self.group_of("S6"))  # 43 km apart
         self.assertEqual(self.group_named("S6"), ("Kooli", "Narva linn"))
         self.assertNotEqual(self.group_of("S9"), self.group_of("S10"))  # same area, 25 km apart
         self.assertEqual(len(self.timetable.groups), 10)

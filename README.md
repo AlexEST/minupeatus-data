@@ -58,7 +58,7 @@ python -m minupeatus_data.pipeline --publish
 | `pattern_stop.flags` | биты 0–1 — GTFS `pickup_type`, биты 2–3 — `drop_off_type` (0 обычная, 1 нельзя, 2 по звонку, 3 сказать водителю). `seq` — с 0 |
 | `trip.headsign` | NULL, если совпадает с `pattern.headsign` |
 | `coverage` | `authority` (= `route.authority`), `valid_from`, `valid_to` — первый и последний день с рейсами этого региона в горизонте. По нему приложение решает «на эту дату расписания нет» и баннер срока |
-| `stop_group` | станция (`parent_station`), иначе одинаковые `name_norm` и `area` в кластерах 250 м. `name_norm` — Приложение А (`minupeatus_data/normalize.py`; тот же алгоритм нужен в приложении, контрольные пары — `tests/test_normalize.py`) |
+| `stop_group` | станция (`parent_station`) вместе с одноимёнными остановками в 250 м от неё или её платформ; остальные — одинаковые `name_norm` в кластерах 250 м независимо от `stop_area`; `area` — самая частая у участников. `name_norm` — Приложение А (`minupeatus_data/normalize.py`; тот же алгоритм нужен в приложении, контрольные пары — `tests/test_normalize.py`) |
 | `transfer` | пары групп ближе 300 м в обе стороны, `walk_sec` при 1,2 м/с (задел v1.1) |
 | `route.type` | GTFS `route_type`: 0 трамвай, 2 поезд, 3 автобус, 4 паром, 1100 самолёт |
 
