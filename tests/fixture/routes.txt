@@ -1,0 +1,4 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,competent_authority
+R1,A1,102,Jõhvi - Narva,3,FF0000,Ida-Virumaa
+R2,A2,1,Narva ring,3,00FF00,Narva linn
+R3,A1,61,Mustla - Mustla,3,0000FF,Saaremaa

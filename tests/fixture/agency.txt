@@ -1,0 +1,3 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_phone
+A1,Bussifirma AS,https://bussifirma.example,Europe/Tallinn,+372 5555 0001
+A2,Linnaliin OÜ,https://linnaliin.example,Europe/Tallinn,

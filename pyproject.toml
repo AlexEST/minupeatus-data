@@ -1,0 +1,10 @@
+[project]
+name = "minupeatus-data"
+version = "1.0.0"
+description = "Builds the Minu peatus timetable.db from the Estonian public transport register GTFS feed"
+requires-python = ">=3.12"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["minupeatus_data", "tests", "stage0"]
