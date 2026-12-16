@@ -17,9 +17,9 @@
     }
   },
   "last_check": {
-    "at": "2026-12-15T20:23:50Z",
+    "at": "2026-12-16T12:29:38Z",
     "feed_sha256": "9f0d930f9c4bd7a2c6222881b6b18f2d27ce291a53bc7ef5449764f67539d3fd",
-    "outcome": "published",
+    "outcome": "unchanged",
     "warnings": []
   }
 }
