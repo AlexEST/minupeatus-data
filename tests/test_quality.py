@@ -58,7 +58,7 @@ class QualityTest(unittest.TestCase):
         self.assertIn("service", failures[0])
 
     def test_stop_time_with_missing_stop_fails(self) -> None:
-        failures = self.feed_failures({"stop_times.txt": replace("S5,3", "S99,3")})
+        failures = self.feed_failures({"stop_times.txt": replace(",5,3,", ",99,3,")})
         self.assertEqual(len(failures), 1)
         self.assertIn("stop", failures[0])
 

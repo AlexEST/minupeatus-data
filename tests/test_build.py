@@ -52,19 +52,19 @@ class BuildTest(unittest.TestCase):
 
     def test_trips_of_past_seasons_and_unused_stops_are_left_out(self) -> None:
         self.assertEqual(len(self.timetable.trips), 7)
-        self.assertNotIn("S13", {s.gtfs_id for s in self.timetable.stops})
+        self.assertNotIn("13", {s.gtfs_id for s in self.timetable.stops})
         self.assertNotIn("ST1", {s.gtfs_id for s in self.timetable.stops})
 
     def test_platforms_of_a_station_form_one_group_named_after_it(self) -> None:
-        self.assertEqual(self.group_of("S1"), self.group_of("S2"))
-        group = next(g for g in self.timetable.groups if g.id == self.group_of("S1"))
+        self.assertEqual(self.group_of("1"), self.group_of("2"))
+        group = next(g for g in self.timetable.groups if g.id == self.group_of("1"))
         self.assertEqual((group.name, group.area, group.lat, group.lon), ("Jõhvi bussijaam", "Jõhvi vald", 59.3571, 27.4102))
 
     def test_same_name_groups_split_by_distance(self) -> None:
-        self.assertEqual(self.group_of("S3"), self.group_of("S4"))  # 20 m apart
-        self.assertNotEqual(self.group_of("S3"), self.group_of("S6"))  # 43 km apart
-        self.assertEqual(self.group_named("S6"), ("Kooli", "Narva linn"))
-        self.assertNotEqual(self.group_of("S9"), self.group_of("S10"))  # same area, 25 km apart
+        self.assertEqual(self.group_of("3"), self.group_of("4"))  # 20 m apart
+        self.assertNotEqual(self.group_of("3"), self.group_of("6"))  # 43 km apart
+        self.assertEqual(self.group_named("6"), ("Kooli", "Narva linn"))
+        self.assertNotEqual(self.group_of("9"), self.group_of("10"))  # same area, 25 km apart
         self.assertEqual(len(self.timetable.groups), 10)
 
     def test_group_names_are_normalized_for_search(self) -> None:
@@ -96,7 +96,7 @@ class BuildTest(unittest.TestCase):
     def test_loop_pattern_keeps_its_first_stop_at_both_ends(self) -> None:
         loop = next(p for p in self.timetable.patterns if p.headsign == "Ring")
         stop_ids = [next(s.gtfs_id for s in self.timetable.stops if s.id == stop_id) for stop_id, _ in loop.stops]
-        self.assertEqual(stop_ids, ["S7", "S8", "S11", "S12", "S7"])
+        self.assertEqual(stop_ids, ["7", "8", "11", "12", "7"])
 
     def test_pickup_and_drop_off_flags_are_kept_per_pattern_stop(self) -> None:
         towards_narva = next(p for p in self.timetable.patterns if p.headsign == "Narva")
@@ -118,7 +118,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual((self.timetable.valid_from, self.timetable.valid_to), (date(2026, 11, 1), date(2027, 12, 5)))
 
     def test_transfers_join_groups_closer_than_300_m_both_ways(self) -> None:
-        kooli_narva, bussijaam = self.group_of("S6"), self.group_of("S7")
+        kooli_narva, bussijaam = self.group_of("6"), self.group_of("7")
         pairs = {(t.from_group, t.to_group): t.walk_sec for t in self.timetable.transfers}
         self.assertEqual(set(pairs), {(kooli_narva, bussijaam), (bussijaam, kooli_narva)})
         self.assertTrue(150 < pairs[(kooli_narva, bussijaam)] < 250)

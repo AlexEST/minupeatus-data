@@ -2,14 +2,14 @@
 
 What the fixture holds (TZ §14):
 - R1 "102" Jõhvi - Narva (Ida-Virumaa): T1 and T2 share one time profile, T2 runs past midnight (24:30);
-  T3 runs the other way on weekends; T_OLD belongs to a season long gone. Kooli (S3) has no drop-off and
-  Kooli in Narva (S6) no pickup on the way to Narva.
+  T3 runs the other way on weekends; T_OLD belongs to a season long gone. Kooli (3) has no drop-off and
+  Kooli in Narva (6) no pickup on the way to Narva.
 - R2 "1" Narva ring (Narva linn): a loop that starts and ends at Narva bussijaam; L1 and L2 share a profile,
   L3 has its own profile and its own headsign.
 - R3 "61" Mustla - Mustla (Saaremaa): its service ends 2027-01-10.
 - WD: weekdays, no service on 2026-12-24, extra service on Saturday 2026-12-26.
 - Stops: Jõhvi bussijaam platforms under station ST1; two Kooli 20 m apart in Jõhvi vald; Kooli in Narva linn
-  234 m from Narva bussijaam; two Mustla 25 km apart in Saaremaa vald; S13 used by no trip.
+  234 m from Narva bussijaam; two Mustla 25 km apart in Saaremaa vald; 13 used by no trip.
 """
 
 from __future__ import annotations

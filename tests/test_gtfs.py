@@ -31,7 +31,7 @@ class ReadFeedTest(unittest.TestCase):
         feed = read_feed(fixture_zip(self.tmp))
 
         t2 = feed.stop_times["T2"]
-        self.assertEqual([st.stop_id for st in t2], ["S1", "S3", "S5", "S6", "S7"])
+        self.assertEqual([st.stop_id for st in t2], ["1", "3", "5", "6", "7"])
         self.assertEqual(t2[-1].arrival_sec, 24 * 3600 + 30 * 60)
         self.assertEqual((t2[2].arrival_sec, t2[2].departure_sec), (23 * 3600 + 45 * 60, 23 * 3600 + 46 * 60))
 
@@ -46,7 +46,7 @@ class ReadFeedTest(unittest.TestCase):
         feed = read_feed(fixture_zip(self.tmp))
 
         station = next(s for s in feed.stops if s.stop_id == "ST1")
-        platform = next(s for s in feed.stops if s.stop_id == "S1")
+        platform = next(s for s in feed.stops if s.stop_id == "1")
         self.assertTrue(station.is_station)
         self.assertEqual(platform.parent_station, "ST1")
         self.assertEqual(platform.area, "Jõhvi vald")
@@ -75,7 +75,7 @@ class ReadFeedTest(unittest.TestCase):
             read_feed(path)
 
     def test_unknown_pickup_type_is_a_format_error(self) -> None:
-        path = fixture_zip(self.tmp, {"stop_times.txt": replace("S3,2,0,1", "S3,2,7,1")})
+        path = fixture_zip(self.tmp, {"stop_times.txt": replace(",3,2,0,1", ",3,2,7,1")})
 
         with self.assertRaisesRegex(FeedFormatError, "pickup_type"):
             read_feed(path)
