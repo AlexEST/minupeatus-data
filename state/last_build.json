@@ -1,24 +1,24 @@
 {
   "published": {
-    "data_version": "2026-12-18.1",
-    "content_sha256": "7be5db96a448a22d0da9382ff0c2527d394f97da51c88c5ccfa208e35c7fb02b",
-    "feed_sha256": "ae505ff53c0af1b8833ca5b0178b3424c7111fbfb3d85e49e8180d6755de90ad",
-    "built_at": "2026-12-18T06:41:36Z",
+    "data_version": "2026-12-19.1",
+    "content_sha256": "8328fa5dce4e6b0fa8b258afb86f8f94c0182d480246bba486c12926f3dae94a",
+    "feed_sha256": "bdd6697f8d093cb1bbedaa3da80e83418e0dadda52f5f4cf25ef18b34910e365",
+    "built_at": "2026-12-19T06:21:37Z",
     "calendar_base": "2026-11-01",
     "valid_from": "2026-11-01",
     "valid_to": "2027-12-05",
     "size_raw": 9134080,
-    "size_gz": 3385195,
-    "sha256_raw": "282753bb194415c4c2ff500a74db27c72b1c1ac0647b4dd60f4694b6a20eac55",
+    "size_gz": 3377266,
+    "sha256_raw": "7d06341710f6ef783ad71862c72b39934c3d91c76a13a6912b36152231a4ed9a",
     "counts": {
       "stops": 16780,
-      "routes": 2352,
-      "trips": 68900
+      "routes": 2357,
+      "trips": 68690
     }
   },
   "last_check": {
-    "at": "2026-12-18T06:41:36Z",
-    "feed_sha256": "ae505ff53c0af1b8833ca5b0178b3424c7111fbfb3d85e49e8180d6755de90ad",
+    "at": "2026-12-19T06:21:37Z",
+    "feed_sha256": "bdd6697f8d093cb1bbedaa3da80e83418e0dadda52f5f4cf25ef18b34910e365",
     "outcome": "published",
     "warnings": []
   }
