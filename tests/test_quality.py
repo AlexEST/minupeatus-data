@@ -18,7 +18,7 @@ from minupeatus_data.quality import (
 )
 from minupeatus_data.services import calendar_base_for
 from minupeatus_data.timetable import build_timetable
-from tests.feeds import TODAY, Edit, fixture_zip, replace
+from tests.feeds import TODAY, Edit, everywhere, fixture_zip, replace
 
 FIXTURE_LIMITS = QualityLimits(
     max_count_change=0.20, min_stops=1, min_routes=1, min_trips=1, active_days_ahead=7, coverage_warning_days=7,
@@ -61,6 +61,17 @@ class QualityTest(unittest.TestCase):
         failures = self.feed_failures({"stop_times.txt": replace(",5,3,", ",99,3,")})
         self.assertEqual(len(failures), 1)
         self.assertIn("stop", failures[0])
+
+    def test_a_stop_without_a_register_number_fails(self) -> None:
+        """The number of its group comes from it (TZ §6.2)."""
+        for stop_id in ("S5", "05", "-5", "5.0"):
+            with self.subTest(stop_id=stop_id):
+                failures = self.feed_failures({
+                    "stops.txt": replace("\n5,", f"\n{stop_id},"),
+                    "stop_times.txt": everywhere(",5,3,", f",{stop_id},3,"),
+                })
+                self.assertEqual(len(failures), 1)
+                self.assertIn(stop_id, failures[0])
 
     def test_trip_without_stop_times_fails(self) -> None:
         failures = self.feed_failures({"trips.txt": lambda text: text + "R3,SA,M2,Mustla,0\n"})

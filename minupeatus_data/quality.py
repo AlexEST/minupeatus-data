@@ -15,6 +15,7 @@ from pathlib import Path
 from minupeatus_data import config
 from minupeatus_data.database import restored_trips
 from minupeatus_data.gtfs import Feed
+from minupeatus_data.numbers import is_register_number
 from minupeatus_data.services import is_active
 from minupeatus_data.timetable import Timetable, kept_trips
 
@@ -84,6 +85,10 @@ def check_feed(feed: Feed) -> list[str]:
     failures += _problem("stop times reference a missing stop", sorted({
         f"{trip_id}→{st.stop_id}" for trip_id, sts in feed.stop_times.items() for st in sts
         if st.stop_id not in stop_ids
+    }))
+    failures += _problem("stops have no register number to number their group by", sorted({
+        st.stop_id for sts in feed.stop_times.values() for st in sts
+        if st.stop_id in stop_ids and not is_register_number(st.stop_id)
     }))
     failures += _problem("trips have times going backwards", sorted(
         trip_id for trip_id, sts in feed.stop_times.items()

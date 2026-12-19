@@ -52,6 +52,10 @@ def replace(old: str, new: str) -> Callable[[str], str]:
     return apply
 
 
+def everywhere(old: str, new: str) -> Callable[[str], str]:
+    return lambda text: text.replace(old, new)
+
+
 def drop_column(column: str) -> Callable[[str], str]:
     def apply(text: str) -> str:
         lines = text.splitlines()

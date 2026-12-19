@@ -1,7 +1,8 @@
 """The compact timetable (TZ §6): patterns, time profiles and trips as four numbers.
 
-Pure: Feed in, Timetable out. Every id is assigned from a sorted natural key, so the same feed content
-gives the same rows whatever order the feed lists them in (TZ §5.1 step 5 compares content hashes).
+Pure: Feed in, Timetable out. Stop groups and lines have numbers that outlive one file (numbers.py); every other id
+is assigned from a sorted natural key, so the same feed content gives the same rows whatever order the feed lists them
+in (TZ §5.1 step 5 compares content hashes).
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from minupeatus_data.geo import EARTH_RADIUS_M, distance_m
 from minupeatus_data.grouping import group_stops
 from minupeatus_data.gtfs import Feed, StopTime, Trip
 from minupeatus_data.normalize import normalize
+from minupeatus_data.numbers import group_number, line_numbers
 from minupeatus_data.services import active_offsets, service_bitmaps
 
 DROP_OFF_SHIFT = 2
@@ -208,7 +210,7 @@ def build_timetable(feed: Feed, calendar_base: date) -> Timetable:
     stops_by_id = {s.stop_id: s for s in feed.stops}
     groups = group_stops(feed.stops, used_stop_ids)
     group_rows = tuple(
-        GroupRow(i, g.name, normalize(g.name), g.area, g.lat, g.lon) for i, g in enumerate(groups, start=1)
+        GroupRow(group_number(g.member_ids), g.name, normalize(g.name), g.area, g.lat, g.lon) for g in groups
     )
     group_of = {member: row.id for row, g in zip(group_rows, groups) for member in g.member_ids}
     stop_rows = tuple(
@@ -219,7 +221,8 @@ def build_timetable(feed: Feed, calendar_base: date) -> Timetable:
 
     # Routes and agencies
     routes_by_id = {r.route_id: r for r in feed.routes}
-    route_key = _ids([t.route_id for t in trips])
+    running_route_ids = {t.route_id for t in trips}
+    route_key = line_numbers([routes_by_id[rid] for rid in running_route_ids])
     agency_key = _ids([routes_by_id[rid].agency_id for rid in route_key if routes_by_id[rid].agency_id])
     agencies_by_id = {a.agency_id: a for a in feed.agencies}
     agency_rows = tuple(
