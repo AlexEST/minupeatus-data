@@ -17,9 +17,9 @@
     }
   },
   "last_check": {
-    "at": "2026-12-19T18:51:23Z",
-    "feed_sha256": "bdd6697f8d093cb1bbedaa3da80e83418e0dadda52f5f4cf25ef18b34910e365",
-    "outcome": "published",
+    "at": "2026-12-20T06:28:46Z",
+    "feed_sha256": "5dd00d27915b48f062767c94e94099103c528184644bbd23f12ac4bc4fec8223",
+    "outcome": "unchanged",
     "warnings": []
   }
 }
