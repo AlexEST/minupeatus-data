@@ -1,24 +1,24 @@
 {
   "published": {
-    "data_version": "2026-12-28.1",
-    "content_sha256": "4fb9ba63582c9275006bd940a81541680d650e1687f8dbf49482cc30c04e7779",
-    "feed_sha256": "b363a0cff701e527fbab46550ea47594d65e5b3dc065df61144ccd023a28d096",
-    "built_at": "2026-12-28T08:15:10Z",
+    "data_version": "2026-12-29.1",
+    "content_sha256": "dcb363cd56b3354e00355b20f4a298a80021cede942bdf948dc357ce8e6ba8a2",
+    "feed_sha256": "175dd0a7c4ffe3109bdcbd42551a20583e26876614c57e6676587baf5687442e",
+    "built_at": "2026-12-29T08:24:24Z",
     "calendar_base": "2026-11-01",
     "valid_from": "2026-11-01",
     "valid_to": "2027-12-05",
     "size_raw": 8839168,
-    "size_gz": 3537798,
-    "sha256_raw": "37f2c81ca8b3c88c2d5db227ec8d3092e503d68c20654a2b93e88de1895d9db7",
+    "size_gz": 3536599,
+    "sha256_raw": "22f8d9879358d4cda187986c4722ff2a52638d6e8fc8974b447010fc5c24a794",
     "counts": {
-      "stops": 16780,
+      "stops": 16782,
       "routes": 2358,
-      "trips": 59543
+      "trips": 59539
     }
   },
   "last_check": {
-    "at": "2026-12-28T08:15:10Z",
-    "feed_sha256": "b363a0cff701e527fbab46550ea47594d65e5b3dc065df61144ccd023a28d096",
+    "at": "2026-12-29T08:24:24Z",
+    "feed_sha256": "175dd0a7c4ffe3109bdcbd42551a20583e26876614c57e6676587baf5687442e",
     "outcome": "published",
     "warnings": [
       "TS Laevad: timetable ends 2027-01-03"
