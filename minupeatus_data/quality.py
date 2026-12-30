@@ -86,10 +86,6 @@ def check_feed(feed: Feed) -> list[str]:
         f"{trip_id}→{st.stop_id}" for trip_id, sts in feed.stop_times.items() for st in sts
         if st.stop_id not in stop_ids
     }))
-    failures += _problem("stops have no register number to number their group by", sorted({
-        st.stop_id for sts in feed.stop_times.values() for st in sts
-        if st.stop_id in stop_ids and not is_register_number(st.stop_id)
-    }))
     failures += _problem("trips have times going backwards", sorted(
         trip_id for trip_id, sts in feed.stop_times.items()
         if any(st.departure_sec < st.arrival_sec for st in sts)
@@ -130,6 +126,8 @@ def check_timetable(timetable: Timetable, today: date, previous: Counts | None,
         f"{c.authority or '(no authority)'}: timetable ends {c.valid_to.isoformat()}"
         for c in timetable.coverage if c.valid_to < warn_before
     ]
+    warnings += _problem("stops have no register number",
+                         [s.gtfs_id for s in timetable.stops if not is_register_number(s.gtfs_id)])
     return QualityReport(tuple(failures), tuple(warnings))
 
 

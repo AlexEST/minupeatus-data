@@ -4,16 +4,17 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from collections.abc import Callable
 from pathlib import Path
 
 from minupeatus_data.gtfs import Route, read_feed
 from minupeatus_data.numbers import line_numbers
 from minupeatus_data.services import calendar_base_for
 from minupeatus_data.timetable import Timetable, build_timetable
-from tests.feeds import TODAY, Edit, everywhere, fixture_zip
+from tests.feeds import TODAY, Edit, everywhere, fixture_zip, replace
 
 
-def without_stop(stop_id: str) -> Edit:
+def without_stop(stop_id: str) -> Callable[[str], str]:
     """The night after: no trip calls at the stop any more."""
     return lambda text: "".join(line for line in text.splitlines(keepends=True) if line.split(",")[3] != stop_id)
 
@@ -45,6 +46,23 @@ class NumbersTest(unittest.TestCase):
         johvi = ("Jõhvi bussijaam", "Jõhvi vald")  # posts 1 and 2
         self.assertEqual(self.stops(self.night())[1], johvi)
         self.assertEqual(self.stops(self.night({"stop_times.txt": without_stop("2")}))[1], johvi)
+
+    def test_a_stop_without_a_register_number_has_one_of_its_own_every_night(self) -> None:
+        """Narva, 30 December 2026: two new posts came with a code, 4420219-1, where the number is."""
+        renamed: dict[str, Edit] = {"stops.txt": replace("\n5,", "\n4420219-1,")}
+        in_trips = everywhere(",5,3,", ",4420219-1,3,")
+        before = self.stops(self.night({**renamed, "stop_times.txt": in_trips}))
+        after = self.stops(self.night({**renamed, "stop_times.txt": lambda text: without_stop("12")(in_trips(text))}))
+
+        [number] = [n for n, stop in before.items() if stop == ("Pargi", "Jõhvi vald")]
+        self.assertTrue(0 < number < 2**63)
+        before.pop(12)
+        self.assertEqual(after, before)
+
+    def test_a_group_goes_by_the_register_number_when_one_of_its_posts_has_none(self) -> None:
+        with_code = self.night({"stops.txt": replace("\n3,", "\n4420219-1,"),
+                                "stop_times.txt": everywhere(",3,2,", ",4420219-1,2,")})
+        self.assertEqual(self.stops(with_code)[4], ("Kooli", "Jõhvi vald"))  # posts 3 and 4
 
     def test_a_line_keeps_its_number_when_the_feed_gives_it_a_new_id(self) -> None:
         renamed = everywhere("R1,", "Z1,")

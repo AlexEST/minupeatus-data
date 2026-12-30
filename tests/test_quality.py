@@ -38,8 +38,9 @@ class QualityTest(unittest.TestCase):
         return check_feed(read_feed(fixture_zip(self.tmp, edits)))
 
     def timetable_report(self, today: date = TODAY, previous: Counts | None = None,
-                         limits: QualityLimits = FIXTURE_LIMITS) -> tuple[list[str], list[str]]:
-        timetable = build_timetable(read_feed(fixture_zip(self.tmp)), calendar_base_for(today))
+                         limits: QualityLimits = FIXTURE_LIMITS,
+                         edits: dict[str, Edit] | None = None) -> tuple[list[str], list[str]]:
+        timetable = build_timetable(read_feed(fixture_zip(self.tmp, edits)), calendar_base_for(today))
         report = check_timetable(timetable, today, previous, limits)
         return list(report.failures), list(report.warnings)
 
@@ -62,16 +63,18 @@ class QualityTest(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("stop", failures[0])
 
-    def test_a_stop_without_a_register_number_fails(self) -> None:
-        """The number of its group comes from it (TZ §6.2)."""
-        for stop_id in ("S5", "05", "-5", "5.0"):
+    def test_a_stop_without_a_register_number_is_a_warning_not_a_failure(self) -> None:
+        """The country does not go without a timetable for two posts of Narva (owner's decision, TZ §6.2)."""
+        for stop_id in ("4420219-1", "S5", "05", "-5", "5.0"):
             with self.subTest(stop_id=stop_id):
-                failures = self.feed_failures({
+                edits: dict[str, Edit] = {
                     "stops.txt": replace("\n5,", f"\n{stop_id},"),
                     "stop_times.txt": everywhere(",5,3,", f",{stop_id},3,"),
-                })
-                self.assertEqual(len(failures), 1)
-                self.assertIn(stop_id, failures[0])
+                }
+                self.assertEqual(self.feed_failures(edits), [])
+                failures, warnings = self.timetable_report(edits=edits)
+                self.assertEqual(failures, [])
+                self.assertEqual(warnings, [f"1 stops have no register number: {stop_id}"])
 
     def test_trip_without_stop_times_fails(self) -> None:
         failures = self.feed_failures({"trips.txt": lambda text: text + "R3,SA,M2,Mustla,0\n"})

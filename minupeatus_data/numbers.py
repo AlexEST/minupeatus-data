@@ -23,8 +23,13 @@ def is_register_number(stop_id: str) -> bool:
 
 
 def group_number(member_ids: Sequence[str]) -> int:
-    """The smallest register number among the group's posts: a post is in one group, so no two groups share it."""
-    return min(int(stop_id) for stop_id in member_ids)
+    """The smallest register number among the group's posts: a post is in one group, so no two groups share it.
+
+    The register now and then gives a post another id than a number ("4420219-1", Narva, 30 December 2026). A group of
+    such posts alone gets a number made of the id, like a line: the same every night until the register changes it.
+    """
+    register_numbers = [int(stop_id) for stop_id in member_ids if is_register_number(stop_id)]
+    return min(register_numbers) if register_numbers else _number(min(member_ids))
 
 
 def _number(*key: str) -> int:
