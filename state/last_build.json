@@ -1,27 +1,27 @@
 {
   "published": {
-    "data_version": "2026-12-29.1",
-    "content_sha256": "dcb363cd56b3354e00355b20f4a298a80021cede942bdf948dc357ce8e6ba8a2",
-    "feed_sha256": "175dd0a7c4ffe3109bdcbd42551a20583e26876614c57e6676587baf5687442e",
-    "built_at": "2026-12-29T08:24:24Z",
+    "data_version": "2026-12-30.1",
+    "content_sha256": "e788febb27e330060b11b118abb4fee900b49478f0e5106d6630ee97d328828f",
+    "feed_sha256": "87e13fe8176c2bd7223bf863811124b0da3ae371a06094ce71a01ccd2bdd93fe",
+    "built_at": "2026-12-30T14:22:59Z",
     "calendar_base": "2026-11-01",
     "valid_from": "2026-11-01",
     "valid_to": "2027-12-05",
-    "size_raw": 8839168,
-    "size_gz": 3536599,
-    "sha256_raw": "22f8d9879358d4cda187986c4722ff2a52638d6e8fc8974b447010fc5c24a794",
+    "size_raw": 9175040,
+    "size_gz": 3634568,
+    "sha256_raw": "870e20ac4514e0cdf61447c34e60e0d19ca36c56a1ffc856c7c1b55d32c13d3e",
     "counts": {
-      "stops": 16782,
-      "routes": 2358,
-      "trips": 59539
+      "stops": 16786,
+      "routes": 2377,
+      "trips": 63815
     }
   },
   "last_check": {
-    "at": "2026-12-29T08:24:24Z",
-    "feed_sha256": "175dd0a7c4ffe3109bdcbd42551a20583e26876614c57e6676587baf5687442e",
+    "at": "2026-12-30T14:22:59Z",
+    "feed_sha256": "87e13fe8176c2bd7223bf863811124b0da3ae371a06094ce71a01ccd2bdd93fe",
     "outcome": "published",
     "warnings": [
-      "TS Laevad: timetable ends 2027-01-03"
+      "2 stops have no register number: 4420219-1, 4420220-1"
     ]
   }
 }
