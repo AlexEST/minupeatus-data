@@ -63,8 +63,9 @@ def _station_group(station: Stop, members: Sequence[Stop]) -> StopGroup:
 
 
 def _most_common_area(stops: Sequence[Stop]) -> str:
-    counts = Counter(s.area for s in stops)
-    return min(counts, key=lambda area: (-counts[area], area))
+    """Of the stops that have one: the feed leaves it out here and there."""
+    counts = Counter(s.area for s in stops if s.area)
+    return min(counts, key=lambda area: (-counts[area], area), default="")
 
 
 def _named_group(members: Sequence[Stop]) -> StopGroup:

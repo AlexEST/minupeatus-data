@@ -35,6 +35,16 @@ class GroupingTest(unittest.TestCase):
         self.assertEqual(groups[0].member_ids, ("a", "b", "c"))
         self.assertEqual(groups[0].area, "Põhja-Tallinn", "the area most of the group's stops are in")
 
+    def test_a_group_has_the_area_of_the_stops_that_have_one(self) -> None:
+        """Magnetitehas in Narva: the feed of 30 December 2026 gives the area of one of its two posts only."""
+        for without in (["b"], ["b", "c"]):
+            with self.subTest(without=without):
+                posts = [stop("a", "Magnetitehas", 0, "Narva linn"),
+                         *(stop(post, "Magnetitehas", 7, "") for post in without)]
+                self.assertEqual([g.area for g in groups_of(posts)], ["Narva linn"])
+
+        self.assertEqual([g.area for g in groups_of([stop("a", "Valmiera", 0, "")])], [""])
+
     def test_same_name_far_apart_stays_apart_whatever_the_area(self) -> None:
         groups = groups_of([stop("a", "Kooli", 0, "Saaremaa vald"), stop("b", "Kooli", 2_000, "Saaremaa vald")])
 
